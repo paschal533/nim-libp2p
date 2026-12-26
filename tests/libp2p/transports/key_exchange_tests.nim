@@ -37,10 +37,7 @@ proc acceptOnlyX25519(server: QuicTransport) =
   privateAccess(QuicEndpoint)
   check server.listeners[0].serverContext.sslCtx.setGroups([TLSGroupX25519])
 
-suite "QUIC key exchange":
-  teardown:
-    checkTrackers()
-
+template keyExchangeTests*() =
   asyncTest "two hybrid-only transports connect":
     let server = await createQuicTransport(
       isServer = true, keyExchange = QuicKeyExchange.HybridOnly
